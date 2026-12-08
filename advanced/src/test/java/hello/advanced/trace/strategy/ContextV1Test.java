@@ -104,7 +104,7 @@ public class ContextV1Test {
 
     @Test
     void strategyV4() {
-        
+
         ContextV1 contextV1 = new ContextV1(() -> log.info("비즈니스 로직1 실행"));
         contextV1.execute();
 
