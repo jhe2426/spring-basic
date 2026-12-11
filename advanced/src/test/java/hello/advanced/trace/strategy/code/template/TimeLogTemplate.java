@@ -1,5 +1,7 @@
 package hello.advanced.trace.strategy.code.template;
 
+import lombok.extern.slf4j.Slf4j;
+
 /*
     템플릿 콜백 패턴 - 시작
     - ContextV2는 변하지 않는 템플릿 역할을 한다. 그리고 변하는 부분은 파라미터로 넘어온 Strategy의 코드를 실행해서 처리하낟.
@@ -24,5 +26,18 @@ package hello.advanced.trace.strategy.code.template;
     - 스프링에서는 JdbcTemplate, RestTemplate, TransactionTemplate, RedisTemplate 처럼 다양한 템플릿 콜백 패턴이 사용된다.
         스프링에서 이름에 XxxTemplate가 있다면 템플릿 콜백 패턴으로 만들어져 있다 생각하면 된다.
 */
+@Slf4j
 public class TimeLogTemplate {
+
+    public void execute(Callback callback) {
+        long startTime = System.currentTimeMillis();
+        // 비즈니스 로직 실행
+        callback.call(); // 위임
+        // 비즈니스 로직 종료
+        long endTime = System.currentTimeMillis();
+        long resultTime = endTime - startTime;
+        log.info("resultTime={}", resultTime);
+    }
+
+
 }
